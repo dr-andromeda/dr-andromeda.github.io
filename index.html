@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baltasar Hurtado Jiménez</title>
+<meta name="description" content="Computer Engineering graduate — combinatorial optimization and quantum computing from the software side.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1f2328;
+    --muted: #656d76;
+    --border: #d0d7de;
+    --card: #f6f8fa;
+    --accent: #4f46e5;
+    --accent-fg: #4f46e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #9198a1;
+      --border: #30363d;
+      --card: #161b22;
+      --accent: #a5b4fc;
+      --accent-fg: #a5b4fc;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
+  a { color: var(--accent-fg); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .tagline { color: var(--muted); margin: 0 0 18px; font-size: 1.05rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 0.95rem; margin-bottom: 40px; }
+
+  h2 {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--muted); margin: 44px 0 16px; font-weight: 600;
+  }
+  p { margin: 0 0 16px; }
+
+  .project {
+    border: 1px solid var(--border); background: var(--card);
+    border-radius: 10px; padding: 18px 20px; margin-bottom: 14px;
+  }
+  .project h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .project p { margin: 0 0 10px; color: var(--fg); }
+  .stack { color: var(--muted); font-size: 0.85rem; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 32px; }
+  .grid2 div { margin-bottom: 6px; }
+  .grid2 strong { font-weight: 600; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Baltasar Hurtado Jiménez</h1>
+    <p class="tagline">Computer Engineering graduate — combinatorial optimization &amp; quantum computing, from the software side.</p>
+    <nav class="links">
+      <a href="https://github.com/dr-andromeda">GitHub</a>
+      <a href="https://www.linkedin.com/in/baltahurjim">LinkedIn</a>
+      <a href="mailto:baltahurtado16@gmail.com">baltahurtado16@gmail.com</a>
+    </nav>
+  </header>
+
+  <p>
+    I graduated in Computer Engineering (University of Jaén, 2026), software
+    engineering track. I like turning hard problems into something a computer can
+    actually chew on — modelling them as QUBO / Ising and building the tooling to
+    solve and simulate them.
+  </p>
+  <p>
+    My bachelor's thesis (graded 10/10) benchmarked quantum simulation frameworks
+    and solved optimization problems with QAOA in Qiskit. The projects below are
+    the reusable, tested core of that work — one problem domain across three
+    languages.
+  </p>
+
+  <h2>Projects</h2>
+
+  <div class="project">
+    <h3><a href="https://github.com/dr-andromeda/qubo-forge">qubo-forge</a></h3>
+    <p>
+      Model combinatorial problems — Max-Cut, knapsack, graph colouring, TSP,
+      number partitioning — as QUBO, then solve them with classical metaheuristics
+      or a quantum (QAOA) backend from a single model object. Constraints become
+      penalty terms automatically; every formulation is checked against brute
+      force in the test suite.
+    </p>
+    <div class="stack">Python · Qiskit · pytest · mypy&nbsp;--strict · GitHub Actions</div>
+  </div>
+
+  <div class="project">
+    <h3><a href="https://github.com/dr-andromeda/statevector-sim">statevector-sim</a></h3>
+    <p>
+      A header-only quantum circuit simulator. Applies gates as
+      <code>O(2ⁿ)</code> strided-pair updates over the amplitude vector instead of
+      building <code>2ⁿ×2ⁿ</code> matrices, parallelised with OpenMP, verified
+      against the analytic amplitudes of Bell, GHZ and the QFT.
+    </p>
+    <div class="stack">C++17 · CMake · Catch2 · multi-OS CI · optional pybind11 binding</div>
+  </div>
+
+  <div class="project">
+    <h3><a href="https://github.com/dr-andromeda/metaheuristics-jvm">metaheuristics-jvm</a></h3>
+    <p>
+      Simulated annealing, tabu search and a genetic algorithm for QUBO, sharing
+      one incremental local-search core, plus an exact baseline for testing. A
+      Spring Boot REST service sits in front: submit a problem, get back a solved
+      job, persisted in a database.
+    </p>
+    <div class="stack">Java 21 · Spring Boot · Spring Data JPA · JUnit 5 · JMH · Docker</div>
+  </div>
+
+  <div class="project">
+    <h3><a href="https://github.com/dr-andromeda/Theoretical-Practical-Study-Fundamentals-and-Implementation-of-Quantum-Algorithms">Bachelor's thesis code</a></h3>
+    <p>
+      The practical work behind the thesis: a time-and-memory benchmark of Qiskit,
+      Cirq and PennyLane; Grover's search wired to a MongoDB pipeline with a
+      dynamically built oracle; and a QAOA solver for portfolio optimization
+      modelled as a QUBO.
+    </p>
+    <div class="stack">Python · Qiskit · Cirq · PennyLane · MongoDB</div>
+  </div>
+
+  <h2>About</h2>
+  <p>
+    I'm from Úbeda (Jaén, Spain). In 2024–25 I spent a full academic year on
+    exchange at Ritsumeikan University in Osaka, studying and teaching in an
+    entirely international setting. Alongside my degree I completed ten years of
+    formal music training (oboe) — the kind of thing that teaches you to keep
+    showing up.
+  </p>
+  <div class="grid2">
+    <div><strong>Spoken</strong><br>Spanish (native), English (C1, certified), some Japanese</div>
+    <div><strong>Code</strong><br>Java, Python, C++, C, SQL, MATLAB</div>
+  </div>
+
+  <h2>Currently</h2>
+  <p>
+    Looking for my first software engineering role. Open to relocation within
+    Spain, the EU, Switzerland or Japan, and to remote work. Interested in
+    software engineering, optimization / R&amp;D, and data &amp; machine learning.
+  </p>
+
+  <footer>
+    <a href="mailto:baltahurtado16@gmail.com">baltahurtado16@gmail.com</a> ·
+    <a href="https://github.com/dr-andromeda">github.com/dr-andromeda</a>
+  </footer>
+
+</div>
+</body>
+</html>
