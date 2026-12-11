@@ -1,297 +1,348 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baltasar Hurtado Jiménez</title>
-<meta name="description" content="Computer Engineering graduate — combinatorial optimization and quantum computing, from the software side.">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<title>Baltasar Hurtado Jiménez — Optimization, quantum computing &amp; software engineering</title>
+<meta name="description" content="Computer engineer with hands-on R&amp;D experience — combinatorial optimization and quantum computing, from the software side. Open to work.">
+<meta name="theme-color" content="#06080d">
 <meta property="og:title" content="Baltasar Hurtado Jiménez">
-<meta property="og:description" content="Computer Engineering graduate — combinatorial optimization and quantum computing, from the software side.">
+<meta property="og:description" content="Computer engineer — combinatorial optimization and quantum computing, from the software side. Open to work.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://dr-andromeda.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+<!-- once the domain is chosen, add:
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<meta property="og:url" content="https://YOUR-DOMAIN/">
+<meta property="og:image" content="https://YOUR-DOMAIN/og.png">  (1200x630 PNG)
+-->
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg:        #fbfbfa;
-    --fg:        #1a1a1a;
-    --muted:     #6b6b6b;
-    --faint:     #ededec;
-    --line:      #e2e2df;
-    --accent:    #3b5bdb;
-    --accent-2:  #1a1a1a;
-    --sel:       #d9e0ff;
-    --measure:   40rem;
-    --display:   "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-    --mono:      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --sans:      ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg:       #101113;
-      --fg:       #e9e9e7;
-      --muted:    #9a9a97;
-      --faint:    #191a1d;
-      --line:     #2a2c30;
-      --accent:   #91a7ff;
-      --accent-2: #e9e9e7;
-      --sel:      #2b3358;
-    }
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  ::selection { background: var(--sel); }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--sans);
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .wrap {
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: clamp(56px, 12vw, 104px) 24px 120px;
-  }
-
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-  /* ---- header ---- */
-  .name {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(2rem, 6vw, 2.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0 0 14px;
-  }
-  .tagline {
-    font-size: 1.15rem;
-    color: var(--muted);
-    margin: 0 0 26px;
-    max-width: 34rem;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 10px;
-    font-family: var(--mono);
-    font-size: 0.82rem;
-    margin-bottom: 8px;
-  }
-  .links a {
-    color: var(--fg);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 13px;
-    transition: border-color .15s, background .15s;
-  }
-  .links a:hover { text-decoration: none; border-color: var(--accent); background: var(--faint); }
-
-  /* ---- section labels ---- */
-  .eyebrow {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 64px 0 22px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .eyebrow::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--line);
-  }
-
-  p { margin: 0 0 18px; }
-  .lead { margin-top: 40px; }
-
-  /* ---- projects ---- */
-  .project {
-    padding: 4px 0 22px;
-    border-bottom: 1px solid var(--line);
-    margin-bottom: 22px;
-  }
-  .project:last-child { border-bottom: 0; margin-bottom: 0; }
-  .project h3 {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.2rem;
-    margin: 0 0 8px;
-  }
-  .project h3 a { color: var(--fg); }
-  .project h3 a::after {
-    content: " ↗";
-    color: var(--accent);
-    font-size: 0.85em;
-  }
-  .project h3 a:hover { color: var(--accent); text-decoration: none; }
-  .project p { margin: 0 0 12px; }
-  .stack {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
-  code {
-    font-family: var(--mono);
-    font-size: 0.88em;
-    background: var(--faint);
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
-
-  /* ---- about grid ---- */
-  .facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 40px;
-  }
-  .facts div { margin-bottom: 4px; }
-  .facts dt {
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 2px;
-  }
-  @media (max-width: 34rem) { .facts { grid-template-columns: 1fr; gap: 18px 0; } }
-
-  footer {
-    margin-top: 72px;
-    padding-top: 22px;
-    border-top: 1px solid var(--line);
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-  }
-  footer a { color: var(--muted); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <h1 class="name">Baltasar Hurtado&nbsp;Jiménez</h1>
-    <p class="tagline">Computer Engineering graduate — combinatorial optimization &amp; quantum computing, from the software side.</p>
-    <nav class="links">
-      <a href="https://github.com/dr-andromeda">GitHub</a>
-      <a href="https://www.linkedin.com/in/baltahurjim">LinkedIn</a>
-      <a href="mailto:baltahurtado16@gmail.com">Email</a>
-    </nav>
-  </header>
+<!-- shared SVG defs (arrow marker used by the project diagrams) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5eead4"/>
+    </marker>
+  </defs>
+</svg>
 
-  <p class="lead">
-    I graduated in Computer Engineering (University of Jaén, 2026), software
-    engineering track. I like turning hard problems into something a computer can
-    actually chew on — modelling them as QUBO / Ising and building the tooling to
-    solve and simulate them.
-  </p>
-  <p>
-    My bachelor's thesis (graded 10/10) benchmarked quantum simulation frameworks
-    and solved optimization problems with QAOA in Qiskit. The projects below are
-    the reusable, tested core of that work — one problem domain across three
-    languages.
-  </p>
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Baltasar Hurtado Jiménez — top of page"><span class="mark">B</span><span class="brand-name">Baltasar</span></a>
+  <nav aria-label="Sections">
+    <a href="#demo">Demo</a>
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
+    <a class="nav-cta" href="#contact">Contact</a>
+  </nav>
+</header>
 
-  <div class="eyebrow">Projects</div>
+<main>
 
-  <article class="project">
-    <h3><a href="https://github.com/dr-andromeda/qubo-forge">qubo-forge</a></h3>
-    <p>
-      Model combinatorial problems — Max-Cut, knapsack, graph colouring, TSP,
-      number partitioning — as QUBO, then solve them with classical metaheuristics
-      or a quantum (QAOA) backend from a single model object. Constraints become
-      penalty terms automatically; every formulation is checked against brute
-      force in the test suite.
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="pill"><span class="dot" aria-hidden="true"></span>Open to work · software engineering &amp; R&amp;D</p>
+    <h1>Baltasar<br><span class="grad">Hurtado Jiménez</span></h1>
+    <p class="sub">
+      Computer engineer with hands-on R&amp;D experience, working on
+      <strong>combinatorial optimization</strong> and <strong>quantum computing</strong>
+      — from the software side.
     </p>
-    <div class="stack">Python · Qiskit · pytest · mypy --strict · GitHub Actions</div>
-  </article>
-
-  <article class="project">
-    <h3><a href="https://github.com/dr-andromeda/statevector-sim">statevector-sim</a></h3>
-    <p>
-      A header-only quantum circuit simulator. Applies gates as <code>O(2ⁿ)</code>
-      strided-pair updates over the amplitude vector instead of building
-      <code>2ⁿ×2ⁿ</code> matrices, parallelised with OpenMP, verified against the
-      analytic amplitudes of Bell, GHZ and the QFT.
-    </p>
-    <div class="stack">C++17 · CMake · Catch2 · multi-OS CI · optional pybind11 binding</div>
-  </article>
-
-  <article class="project">
-    <h3><a href="https://github.com/dr-andromeda/metaheuristics-jvm">metaheuristics-jvm</a></h3>
-    <p>
-      Simulated annealing, tabu search and a genetic algorithm for QUBO, sharing
-      one incremental local-search core, plus an exact baseline for testing. A
-      Spring Boot REST service sits in front: submit a problem, get back a solved
-      job, persisted in a database.
-    </p>
-    <div class="stack">Java 21 · Spring Boot · Spring Data JPA · JUnit 5 · JMH · Docker</div>
-  </article>
-
-  <article class="project">
-    <h3><a href="https://github.com/dr-andromeda/Theoretical-Practical-Study-Fundamentals-and-Implementation-of-Quantum-Algorithms">Bachelor's thesis code</a></h3>
-    <p>
-      The practical work behind the thesis: a time-and-memory benchmark of Qiskit,
-      Cirq and PennyLane; Grover's search wired to a MongoDB pipeline with a
-      dynamically built oracle; and a QAOA solver for portfolio optimization
-      modelled as a QUBO.
-    </p>
-    <div class="stack">Python · Qiskit · Cirq · PennyLane · MongoDB</div>
-  </article>
-
-  <div class="eyebrow">About</div>
-  <p>
-    I'm from Úbeda (Jaén, Spain). In 2024–25 I spent a full academic year on
-    exchange at Ritsumeikan University in Osaka, studying and teaching in an
-    entirely international setting. Alongside my degree I completed ten years of
-    formal music training on the oboe — the kind of thing that teaches you to keep
-    showing up.
-  </p>
-  <div class="facts">
-    <div>
-      <dt>Spoken</dt>
-      Spanish (native), English (C1, certified), some Japanese
+    <div class="cta">
+      <a class="btn primary" href="#projects">See the projects</a>
+      <a class="btn" href="Baltasar-Hurtado-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
+      <a class="btn" href="#demo">Try the live demo</a>
+      <a class="btn ghost" href="https://github.com/dr-andromeda">GitHub ↗</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/baltahurjim">LinkedIn ↗</a>
     </div>
-    <div>
-      <dt>Code</dt>
-      Java, Python, C++, C, SQL, MATLAB
+
+    <ul class="stats" aria-label="At a glance">
+      <li><span class="num">Top grade</span><span class="lbl">undergraduate thesis: 10/10, with honours</span></li>
+      <li><span class="num">4</span><span class="lbl">flagship repos, all tested &amp; CI-checked</span></li>
+      <li><span class="num">ES · EN</span><span class="lbl">native Spanish · C1-certified English</span></li>
+      <li><span class="num">1 yr</span><span class="lbl">studying &amp; teaching in Osaka</span></li>
+    </ul>
+  </div>
+  <a class="scroll-hint" href="#demo" aria-label="Scroll to the live demo"><span></span></a>
+</section>
+
+<!-- ============ DEMO ============ -->
+<section class="section" id="demo">
+  <div class="section-head reveal">
+    <p class="eyebrow">Live demo</p>
+    <h2>Watch simulated annealing solve <span class="grad">Max-Cut</span></h2>
+    <p class="muted">
+      <b>In plain words:</b> colour the dots with two colours so that as many lines
+      as possible join dots of <em>different</em> colours. It's called Max-Cut, and
+      there are far too many colourings to try them all — so the solver uses
+      <b>simulated annealing</b>, the same algorithm that powers <code>qubo-forge</code>
+      and <code>metaheuristics-jvm</code>. It starts hot, accepting bad moves to escape
+      dead ends, and cools down. On the large graph it's compared with plain greedy
+      descent; on the small one, with brute force.
+    </p>
     </div>
+
+  <div class="demo reveal">
+    <div class="demo-stage">
+      <canvas id="sa" width="640" height="400" role="img"
+        aria-label="A graph whose nodes are being split into two colour groups; edges between the groups light up"></canvas>
+      <div class="legend" aria-hidden="true">
+        <span><i class="sw a"></i>group A</span>
+        <span><i class="sw b"></i>group B</span>
+        <span><i class="sw cutline"></i>edge cut</span>
+      </div>
+    </div>
+
+    <aside class="demo-panel" aria-label="Demo controls and readouts">
+      <dl class="readouts">
+        <div><dt>Temperature</dt><dd id="r-temp">2.40</dd></div>
+        <div><dt>Current cut</dt><dd id="r-cut">–</dd></div>
+        <div><dt>Best found</dt><dd id="r-best">–</dd></div>
+        <div><dt id="l-ref">Reference</dt><dd id="r-opt">–</dd></div>
+      </dl>
+
+      <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+
+      <canvas id="spark" width="260" height="70" role="img"
+        aria-label="Chart of the cut size over time: current in grey, best so far in cyan"></canvas>
+
+      <div class="seg" role="group" aria-label="Problem size">
+        <button type="button" data-mode="large" aria-pressed="true">48 nodes</button>
+        <button type="button" data-mode="small" aria-pressed="false">14 nodes · verified</button>
+      </div>
+
+      <div class="controls">
+        <button id="run" class="btn primary" type="button">Anneal</button>
+        <button id="new" class="btn" type="button">New graph</button>
+      </div>
+      <label class="speed">
+        <span>Speed</span>
+        <input id="speed" type="range" min="1" max="24" value="6">
+      </label>
+
+      <p id="status" class="status" aria-live="polite">Press <b>Anneal</b>.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="section" id="projects">
+  <div class="section-head reveal">
+    <p class="eyebrow">Projects</p>
+    <h2>One problem domain, three languages — then a real product</h2>
+    <p class="muted">
+      The first three repos are the reusable, tested core of my bachelor's thesis
+      work. The fourth puts the same optimization ideas inside an application.
+    </p>
   </div>
 
-  <div class="eyebrow">Currently</div>
-  <p>
-    Looking for my first software engineering role. Open to relocation within
-    Spain, the EU, Switzerland or Japan, and to remote work. Interested in
-    software engineering, optimization / R&amp;D, and data &amp; machine learning.
-  </p>
+  <div class="grid">
 
-  <footer>
-    <a href="mailto:baltahurtado16@gmail.com">baltahurtado16@gmail.com</a>
-    <a href="https://github.com/dr-andromeda">github.com/dr-andromeda</a>
-    <span>&copy; 2026</span>
-  </footer>
+    <article class="card reveal">
+      <svg class="viz" viewBox="0 0 320 120" role="img" aria-label="Diagram: a problem becomes a QUBO model, which is handed to a solver">
+        <rect class="box" x="4" y="30" width="92" height="60" rx="9"/>
+        <text class="t" x="50" y="56" text-anchor="middle">Problem</text>
+        <text class="t2" x="50" y="72" text-anchor="middle" font-size="9">Max-Cut · TSP</text>
+        <path class="line" d="M98 60 H112" marker-end="url(#arr)"/>
+        <rect class="box hot" x="114" y="30" width="92" height="60" rx="9"/>
+        <text class="t" x="160" y="56" text-anchor="middle">QUBO</text>
+        <text class="t2" x="160" y="72" text-anchor="middle" font-size="9">xᵀQx + c</text>
+        <path class="line" d="M208 60 H222" marker-end="url(#arr)"/>
+        <rect class="box" x="224" y="30" width="92" height="60" rx="9"/>
+        <text class="t" x="270" y="56" text-anchor="middle">Solvers</text>
+        <text class="t2" x="270" y="72" text-anchor="middle" font-size="9">SA · Tabu · QAOA</text>
+      </svg>
+      <div class="card-body">
+        <h3><a href="https://github.com/dr-andromeda/qubo-forge">qubo-forge</a></h3>
+        <p>Model combinatorial problems — Max-Cut, knapsack, graph colouring, TSP — as QUBO, then solve them with classical metaheuristics or a quantum (QAOA) backend from a single model object.</p>
+        <ul class="hl">
+          <li>Constraints become penalty terms automatically</li>
+          <li>Every formulation is checked against brute force in the tests</li>
+        </ul>
+        <p class="chips"><span>Python</span><span>Qiskit</span><span>pytest</span><span>mypy --strict</span><span>CI</span></p>
+      </div>
+    </article>
 
-</div>
+    <article class="card reveal">
+      <svg class="viz" viewBox="0 0 320 120" role="img" aria-label="Bar chart of a Bell state: probability one half on 00 and on 11, zero elsewhere">
+        <line class="axis" x1="20" y1="94" x2="304" y2="94"/>
+        <rect class="bar" x="46"  y="34" width="40" height="60" rx="4"/>
+        <rect class="bar" x="226" y="34" width="40" height="60" rx="4"/>
+        <line class="zero" x1="106" y1="93" x2="146" y2="93"/>
+        <line class="zero" x1="166" y1="93" x2="206" y2="93"/>
+        <text class="t2" x="66"  y="28" text-anchor="middle">0.5</text>
+        <text class="t2" x="246" y="28" text-anchor="middle">0.5</text>
+        <text class="t2" x="126" y="86" text-anchor="middle">0</text>
+        <text class="t2" x="186" y="86" text-anchor="middle">0</text>
+        <text class="t" x="66"  y="111" text-anchor="middle">|00⟩</text>
+        <text class="t" x="126" y="111" text-anchor="middle">|01⟩</text>
+        <text class="t" x="186" y="111" text-anchor="middle">|10⟩</text>
+        <text class="t" x="246" y="111" text-anchor="middle">|11⟩</text>
+        <text class="t2" x="304" y="14" text-anchor="end">Bell state, simulated</text>
+      </svg>
+      <div class="card-body">
+        <h3><a href="https://github.com/dr-andromeda/statevector-sim">statevector-sim</a></h3>
+        <p>A header-only quantum circuit simulator. Gates are applied as <code>O(2ⁿ)</code> strided-pair updates over the amplitude vector instead of building <code>2ⁿ×2ⁿ</code> matrices, parallelised with OpenMP.</p>
+        <ul class="hl">
+          <li>Verified against the analytic Bell, GHZ and QFT amplitudes</li>
+          <li>Multi-OS CI, optional pybind11 binding</li>
+        </ul>
+        <p class="chips"><span>C++17</span><span>CMake</span><span>Catch2</span><span>OpenMP</span></p>
+      </div>
+    </article>
+
+    <article class="card reveal">
+      <svg class="viz" viewBox="0 0 320 120" role="img" aria-label="Diagram: HTTP request to controller to solver to database">
+        <rect class="box" x="4"   y="34" width="68" height="52" rx="8"/>
+        <text class="t" x="38"  y="57" text-anchor="middle" font-size="9.5">POST</text>
+        <text class="t2" x="38" y="71" text-anchor="middle" font-size="8.5">/api/jobs</text>
+        <path class="line" d="M73 60 H86" marker-end="url(#arr)"/>
+        <rect class="box" x="88"  y="34" width="68" height="52" rx="8"/>
+        <text class="t" x="122" y="57" text-anchor="middle" font-size="9.5">Controller</text>
+        <text class="t2" x="122" y="71" text-anchor="middle" font-size="8.5">Spring Boot</text>
+        <path class="line" d="M157 60 H170" marker-end="url(#arr)"/>
+        <rect class="box hot" x="172" y="34" width="68" height="52" rx="8"/>
+        <text class="t" x="206" y="57" text-anchor="middle" font-size="9.5">Solver</text>
+        <text class="t2" x="206" y="71" text-anchor="middle" font-size="8.5">SA·Tabu·GA</text>
+        <path class="line" d="M241 60 H254" marker-end="url(#arr)"/>
+        <rect class="box" x="256" y="34" width="60" height="52" rx="8"/>
+        <text class="t" x="286" y="57" text-anchor="middle" font-size="9.5">DB</text>
+        <text class="t2" x="286" y="71" text-anchor="middle" font-size="8.5">JPA · H2</text>
+      </svg>
+      <div class="card-body">
+        <h3><a href="https://github.com/dr-andromeda/metaheuristics-jvm">metaheuristics-jvm</a></h3>
+        <p>Simulated annealing, tabu search and a genetic algorithm for QUBO sharing one incremental local-search core. A Spring Boot REST service sits in front: submit a problem, get back a solved job persisted in a database.</p>
+        <ul class="hl">
+          <li>Multi-module Maven build, Docker image, JMH benchmarks</li>
+          <li>Tests exercise the whole stack; CI on JDK 21 and 23</li>
+        </ul>
+        <p class="chips"><span>Java 21</span><span>Spring Boot</span><span>JPA</span><span>JUnit 5</span><span>JMH</span></p>
+      </div>
+    </article>
+
+    <article class="card reveal featured">
+      <svg class="viz" viewBox="0 0 320 120" role="img" aria-label="Football pitch with a starting eleven in a 1-4-4-2 formation and a highlighted captain">
+        <rect class="pitch" x="6" y="6" width="308" height="108" rx="7"/>
+        <line class="pitch" x1="160" y1="6" x2="160" y2="114"/>
+        <circle class="pitch" cx="160" cy="60" r="20" fill="none"/>
+        <rect class="pitch" x="6" y="36" width="30" height="48" fill="none"/>
+        <rect class="pitch" x="284" y="36" width="30" height="48" fill="none"/>
+        <g class="pl">
+          <circle cx="24" cy="60" r="6"/>
+          <circle cx="80" cy="22" r="6"/><circle cx="80" cy="47" r="6"/><circle cx="80" cy="73" r="6"/><circle cx="80" cy="98" r="6"/>
+          <circle cx="150" cy="22" r="6"/><circle cx="150" cy="47" r="6"/><circle cx="150" cy="73" r="6"/><circle cx="150" cy="98" r="6"/>
+          <circle cx="226" cy="44" r="6"/>
+        </g>
+        <circle class="cap" cx="226" cy="78" r="8"/>
+        <text class="capt" x="226" y="81.5" text-anchor="middle">C</text>
+        <text class="t2" x="308" y="106" text-anchor="end">captain scores ×2</text>
+      </svg>
+      <div class="card-body">
+        <h3><a href="https://github.com/dr-andromeda/fantasy-laliga-assistant">fantasy-laliga-assistant</a> <span class="badge">newest</span></h3>
+        <p>A decision-support tool for LaLiga Fantasy: a points predictor, exact lineup and transfer optimizers, a whole-squad restructuring solved as a QUBO with <code>qubo-forge</code>, and a walk-forward backtest — fed by two live data providers behind one adapter interface.</p>
+        <ul class="hl">
+          <li>Honest by design: the backtest is compared against a hindsight-optimal ceiling</li>
+          <li>A real finding: tabu search found a feasible squad 8 times out of 8, simulated annealing never passed 2 of 8</li>
+        </ul>
+        <p class="chips"><span>Python</span><span>Pydantic</span><span>Typer</span><span>mypy --strict</span><span>CI</span></p>
+      </div>
+    </article>
+
+    <article class="card wide reveal">
+      <div class="card-body">
+        <h3><a href="https://github.com/dr-andromeda/Theoretical-Practical-Study-Fundamentals-and-Implementation-of-Quantum-Algorithms">Bachelor's thesis code</a></h3>
+        <p>The practical work behind the thesis: a time-and-memory benchmark of Qiskit, Cirq and PennyLane; Grover's search wired to a MongoDB pipeline with a dynamically built oracle; and a QAOA solver for portfolio optimization modelled as a QUBO.</p>
+        <p class="chips"><span>Python</span><span>Qiskit</span><span>Cirq</span><span>PennyLane</span><span>MongoDB</span></p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="section-head reveal">
+    <p class="eyebrow">About</p>
+    <h2>Research habits, engineering discipline</h2>
+  </div>
+
+  <div class="about">
+    <div class="timeline reveal">
+      <div class="tl-item current">
+        <span class="when">Nov 2026 – present</span>
+        <h3>R&amp;D Engineer</h3>
+        <p class="where">Actia Systems · Linares, Spain</p>
+        <p>Maintaining the software and computer systems of trains, in an R&amp;D role. Most of the work is confidential, so I can't go into project details.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2025 – 2026</span>
+        <h3>Bachelor's thesis — quantum computing research</h3>
+        <p class="where">University of Jaén</p>
+        <p>Taught myself the physics and maths behind quantum computing beyond the syllabus, then designed and implemented quantum algorithms with Qiskit and modelled combinatorial optimization problems as QUBO. Managed the project independently with weekly supervision. Graded <b>10/10 with honours</b> (<i>Matrícula de Honor</i>).</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2024 – 2025</span>
+        <h3>Exchange year &amp; teaching in Osaka</h3>
+        <p class="where">Ritsumeikan University · Petit Planet</p>
+        <p>A full academic year of Computer Engineering in an entirely international setting, while teaching English and Spanish to Japanese students — adapting material to different ages and levels, in a second language I barely spoke.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2021 – 2026</span>
+        <h3>BSc Computer Engineering</h3>
+        <p class="where">University of Jaén · software engineering track</p>
+        <p>Software design and quality, agile development, requirements engineering, databases, concurrent and distributed systems, artificial intelligence.</p>
+      </div>
+    </div>
+
+    <div class="side reveal">
+      <h3>Toolbox</h3>
+      <p class="chips big">
+        <span>Python</span><span>Java</span><span>C++</span><span>C</span><span>SQL</span><span>MATLAB</span>
+      </p>
+      <p class="chips">
+        <span>QUBO / Ising</span><span>Qiskit</span><span>Spring Boot</span><span>pytest</span><span>CI / GitHub Actions</span><span>Docker</span><span>Claude Code</span>
+      </p>
+      <h3>Languages</h3>
+      <p class="muted">Spanish (native) · English (C1, certified) · some Japanese</p>
+      <h3>Off the keyboard</h3>
+      <p class="muted">Ten years of formal oboe training alongside my degree — the kind of thing that teaches you to keep showing up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="contact-card reveal">
+    <p class="pill"><span class="dot" aria-hidden="true"></span>Open to work</p>
+    <h2>Let's build something <span class="grad">hard</span>.</h2>
+    <p class="muted">
+      I'm looking for software engineering and R&amp;D roles. Based in Spain,
+      open to relocation; remote and hybrid welcome.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:baltahurtado16@gmail.com">baltahurtado16@gmail.com</a>
+      <a class="btn" href="Baltasar-Hurtado-CV.pdf" target="_blank" rel="noopener">CV (PDF) ↓</a>
+      <a class="btn" href="https://www.linkedin.com/in/baltahurjim">LinkedIn ↗</a>
+      <a class="btn" href="https://github.com/dr-andromeda">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 Baltasar Hurtado Jiménez</span>
+  <span class="muted">Hand-written HTML, CSS and JS — no frameworks, no trackers.</span>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
