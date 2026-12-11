@@ -215,6 +215,8 @@ code {
 .hl { list-style: none; margin: 4px 0 16px; padding: 0; display: grid; gap: 6px; }
 .hl li { position: relative; padding-left: 20px; font-size: .9rem; line-height: 1.55; color: var(--fg); }
 .hl li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 2px; background: var(--grad); border-radius: 2px; }
+.card .more { margin: 2px 0 14px !important; font: 500 .86rem/1.4 var(--mono); }
+.card .more .muted { font-size: .78rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: auto 0 0 !important; padding-top: 6px; }
 .chips span {
   font: 500 .74rem/1 var(--mono); color: var(--muted);
